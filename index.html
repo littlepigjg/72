@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>艺术二维码生成器</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>🎨 艺术二维码生成器</h1>
+            <p class="subtitle">将普通二维码变成艺术画作</p>
+        </header>
+
+        <main class="main-content">
+            <aside class="control-panel">
+                <section class="control-section">
+                    <h2>二维码内容</h2>
+                    <div class="form-group">
+                        <label for="qr-text">文本/链接</label>
+                        <textarea id="qr-text" rows="3" placeholder="输入要编码的内容...">https://example.com</textarea>
+                    </div>
+                </section>
+
+                <section class="control-section">
+                    <h2>容错级别</h2>
+                    <div class="form-group">
+                        <select id="error-level">
+                            <option value="L">低 (7%)</option>
+                            <option value="M" selected>中 (15%)</option>
+                            <option value="Q">较高 (25%)</option>
+                            <option value="H">高 (30%)</option>
+                        </select>
+                    </div>
+                </section>
+
+                <section class="control-section">
+                    <h2>图案/Logo 融合</h2>
+                    <div class="form-group">
+                        <label for="image-upload">上传图案或 Logo</label>
+                        <input type="file" id="image-upload" accept="image/*">
+                    </div>
+                    <div class="form-group">
+                        <label for="fusion-intensity">
+                            融合强度: <span id="fusion-value">50</span>%
+                        </label>
+                        <input type="range" id="fusion-intensity" min="0" max="100" value="50">
+                    </div>
+                    <div class="form-group">
+                        <label for="logo-size">
+                            Logo 大小: <span id="logo-size-value">20</span>%
+                        </label>
+                        <input type="range" id="logo-size" min="5" max="40" value="20">
+                    </div>
+                </section>
+
+                <section class="control-section">
+                    <h2>颜色样式</h2>
+                    <div class="form-group">
+                        <label for="color-style">样式模式</label>
+                        <select id="color-style">
+                            <option value="solid">纯色</option>
+                            <option value="gradient">渐变</option>
+                            <option value="image-color">图案取色</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="fg-color-group">
+                        <label for="fg-color">前景色</label>
+                        <input type="color" id="fg-color" value="#2c3e50">
+                    </div>
+                    <div class="form-group" id="bg-color-group">
+                        <label for="bg-color">背景色</label>
+                        <input type="color" id="bg-color" value="#ffffff">
+                    </div>
+                    <div class="form-group" id="gradient-group" style="display:none;">
+                        <label for="gradient-start">渐变起始色</label>
+                        <input type="color" id="gradient-start" value="#667eea">
+                        <label for="gradient-end">渐变结束色</label>
+                        <input type="color" id="gradient-end" value="#764ba2">
+                    </div>
+                </section>
+
+                <section class="control-section">
+                    <h2>码点样式</h2>
+                    <div class="form-group">
+                        <label for="dot-style">码点形状</label>
+                        <select id="dot-style">
+                            <option value="square">方形</option>
+                            <option value="dot">圆形</option>
+                            <option value="rounded">圆角</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="margin">
+                            边距: <span id="margin-value">4</span>
+                        </label>
+                        <input type="range" id="margin" min="0" max="10" value="4">
+                    </div>
+                </section>
+
+                <section class="control-section">
+                    <h2>导出</h2>
+                    <div class="button-group">
+                        <button id="export-png" class="btn btn-primary">导出 PNG</button>
+                        <button id="export-svg" class="btn btn-secondary">导出 SVG</button>
+                    </div>
+                </section>
+            </aside>
+
+            <section class="preview-area">
+                <div class="preview-card">
+                    <h2>预览</h2>
+                    <div class="qr-preview-container">
+                        <canvas id="qr-canvas"></canvas>
+                    </div>
+                </div>
+
+                <div class="preview-card">
+                    <h2>扫码测试</h2>
+                    <div class="scanner-container">
+                        <div id="scan-result" class="scan-result">
+                            <span class="scan-icon">📷</span>
+                            <p>点击下方按钮开始扫描测试</p>
+                        </div>
+                        <button id="scan-test-btn" class="btn btn-outline">开始扫描测试</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
