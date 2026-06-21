@@ -1,3 +1,5 @@
+import { createCenteredLogoImage, roundRect } from '../utils/image.js';
+
 class QRPreview {
     constructor(canvasId) {
         this.canvas = document.getElementById(canvasId);
@@ -42,24 +44,41 @@ class QRPreview {
         } else if (style === 'rounded') {
             const r = size * 0.3;
             this.ctx.beginPath();
-            this.ctx.roundRect(px, py, size, size, r);
+            roundRect(this.ctx, px, py, size, size, r);
             this.ctx.fill();
         } else {
             this.ctx.fillRect(px, py, size, size);
         }
     }
     
+    drawBackground(bgColor) {
+        this.ctx.fillStyle = `rgb(${bgColor.r}, ${bgColor.g}, ${bgColor.b})`;
+        this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
+    }
+    
+    drawLogo(logoImage, logoSizePercent, bgColor) {
+        if (!logoImage) return;
+        
+        const canvasSize = this.canvas.width;
+        const { canvas: logoCanvas, logoRect } = createCenteredLogoImage(
+            logoImage, canvasSize, logoSizePercent
+        );
+        
+        this.ctx.drawImage(logoCanvas, 0, 0);
+    }
+    
     render(fusedData, qrSize, options = {}) {
         const {
             dotStyle = 'square',
-            bgColor = { r: 255, g: 255, b: 255 }
+            bgColor = { r: 255, g: 255, b: 255 },
+            logoImage = null,
+            logoSizePercent = 0.2
         } = options;
         
         this.setSize(qrSize);
         this.clear();
         
-        this.ctx.fillStyle = `rgb(${bgColor.r}, ${bgColor.g}, ${bgColor.b})`;
-        this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
+        this.drawBackground(bgColor);
         
         for (let row = 0; row < qrSize; row++) {
             for (let col = 0; col < qrSize; col++) {
@@ -68,6 +87,10 @@ class QRPreview {
                     this.drawModule(col, row, module.color, dotStyle);
                 }
             }
+        }
+        
+        if (logoImage) {
+            this.drawLogo(logoImage, logoSizePercent, bgColor);
         }
     }
     

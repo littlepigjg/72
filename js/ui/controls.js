@@ -1,4 +1,5 @@
-import { loadImage } from '../image-fusion/fusion.js';
+import { loadImage } from '../utils/image.js';
+import { hexToRgb } from '../utils/color.js';
 
 class ControlPanel {
     constructor(options = {}) {
@@ -103,15 +104,6 @@ class ControlPanel {
         }
     }
     
-    _hexToRgb(hex) {
-        const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
-        return result ? {
-            r: parseInt(result[1], 16),
-            g: parseInt(result[2], 16),
-            b: parseInt(result[3], 16)
-        } : { r: 0, g: 0, b: 0 };
-    }
-    
     _updateValues() {
         this.values = {
             text: this.elements.qrText.value || 'https://example.com',
@@ -120,10 +112,10 @@ class ControlPanel {
             fusionIntensity: parseInt(this.elements.fusionIntensity.value) / 100,
             logoSizePercent: parseInt(this.elements.logoSize.value) / 100,
             colorStyle: this.elements.colorStyle.value,
-            fgColor: this._hexToRgb(this.elements.fgColor.value),
-            bgColor: this._hexToRgb(this.elements.bgColor.value),
-            gradientStart: this._hexToRgb(this.elements.gradientStart.value),
-            gradientEnd: this._hexToRgb(this.elements.gradientEnd.value),
+            fgColor: hexToRgb(this.elements.fgColor.value),
+            bgColor: hexToRgb(this.elements.bgColor.value),
+            gradientStart: hexToRgb(this.elements.gradientStart.value),
+            gradientEnd: hexToRgb(this.elements.gradientEnd.value),
             dotStyle: this.elements.dotStyle.value,
             margin: parseInt(this.elements.margin.value)
         };
@@ -146,6 +138,10 @@ class ControlPanel {
     
     hasUploadedImage() {
         return this.uploadedImage !== null;
+    }
+    
+    getUploadedImage() {
+        return this.uploadedImage;
     }
 }
 

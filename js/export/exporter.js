@@ -1,41 +1,18 @@
-function downloadFile(content, filename, mimeType) {
-    const blob = new Blob([content], { type: mimeType });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.download = filename;
-    link.href = url;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
-}
+import { downloadFile, downloadBlob, canvasToBlob } from '../utils/download.js';
+import { rgbToHex } from '../utils/color.js';
 
 function exportPNG(canvas, filename = 'qrcode.png') {
-    return new Promise((resolve) => {
-        canvas.toBlob((blob) => {
-            const url = URL.createObjectURL(blob);
-            const link = document.createElement('a');
-            link.download = filename;
-            link.href = url;
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-            URL.revokeObjectURL(url);
-            resolve();
-        }, 'image/png');
+    return canvasToBlob(canvas, 'image/png').then((blob) => {
+        downloadBlob(blob, filename);
     });
-}
-
-function colorToHex(color) {
-    const toHex = (n) => n.toString(16).padStart(2, '0');
-    return `#${toHex(color.r)}${toHex(color.g)}${toHex(color.b)}`;
 }
 
 function generateSVG(qrData, fusedData, options = {}) {
     const {
         margin = 4,
         dotStyle = 'square',
-        scale = 10
+        scale = 10,
+        bgColor = { r: 255, g: 255, b: 255 }
     } = options;
     
     const size = qrData.size;
@@ -47,12 +24,8 @@ function generateSVG(qrData, fusedData, options = {}) {
     svg += `width="${totalSize}" height="${totalSize}" `;
     svg += `viewBox="0 0 ${totalSize} ${totalSize}">\n`;
     
-    let bgColor = '#ffffff';
-    if (fusedData && fusedData[0] && fusedData[0][0]) {
-        bgColor = colorToHex(fusedData[0][0].color);
-    }
-    
-    svg += `  <rect width="${totalSize}" height="${totalSize}" fill="${bgColor}"/>\n`;
+    const bgHex = rgbToHex(bgColor);
+    svg += `  <rect width="${totalSize}" height="${totalSize}" fill="${bgHex}"/>\n`;
     
     svg += `  <g transform="translate(${margin * scale}, ${margin * scale})">\n`;
     
@@ -62,7 +35,7 @@ function generateSVG(qrData, fusedData, options = {}) {
             if (module.isDark) {
                 const x = col * scale;
                 const y = row * scale;
-                const fill = colorToHex(module.color);
+                const fill = rgbToHex(module.color);
                 
                 if (dotStyle === 'dot') {
                     const r = scale / 2;
@@ -94,5 +67,6 @@ export {
     exportPNG,
     exportSVG,
     generateSVG,
-    downloadFile
+    downloadFile,
+    downloadBlob
 };
