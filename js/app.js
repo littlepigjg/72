@@ -80,7 +80,9 @@ class ArtQRGenerator {
                     margin: this.currentOptions.margin,
                     dotStyle: this.currentOptions.dotStyle,
                     scale: 10,
-                    bgColor: this.currentOptions.bgColor
+                    bgColor: this.currentOptions.bgColor,
+                    logoImage: this.currentOptions.fusionImage,
+                    logoSizePercent: this.currentOptions.logoSizePercent
                 }, '艺术二维码.svg').catch(err => {
                     console.error('导出SVG失败:', err);
                 });

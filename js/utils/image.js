@@ -105,6 +105,15 @@ function createCenteredLogoImage(logoImg, canvasSize, logoPercent = 0.2) {
     };
 }
 
+function imageToDataUrl(img, format = 'image/png') {
+    const canvas = document.createElement('canvas');
+    canvas.width = img.width;
+    canvas.height = img.height;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(img, 0, 0);
+    return canvas.toDataURL(format);
+}
+
 function roundRect(ctx, x, y, width, height, radius) {
     ctx.beginPath();
     ctx.moveTo(x + radius, y);
@@ -125,5 +134,6 @@ export {
     getPixelColor,
     extractDominantColors,
     createCenteredLogoImage,
+    imageToDataUrl,
     roundRect
 };
